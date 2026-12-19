@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>應援小獸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F6F1,#1a1e22);--band:light-dark(#E9EEF0,#232a30);--card:light-dark(#fff,#262c32);--title:light-dark(#536777,#bfd2df);--ink:light-dark(#51565B,#d8dcdf);--soft:light-dark(#7c8389,#9aa3aa);--line:light-dark(#DDE2E3,#394249);--acc:#EAD99F;--onacc:#45586a;--peach:light-dark(#F1CBB8,#6e4c3f);--peachink:light-dark(#51565B,#f3e4dc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--title);line-height:1.15;margin:0;font-weight:900}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
+p{margin:0 0 12px}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(40px,6vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{font-size:17px;max-width:680px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--title);outline-offset:2px}
+.pill{display:inline-block;background:var(--acc);color:var(--onacc);font-weight:700;border-radius:999px;padding:3px 14px;font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+nav .logo{display:flex;align-items:center;gap:8px;font-weight:900;color:var(--title);font-size:20px;text-decoration:none;flex:none}
+nav .logo img{width:34px}
+nav .links{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav .links a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:10px;font-size:15px}
+nav .links a:hover{background:var(--band)}
+nav .cta{flex:none;background:var(--title);color:var(--bg);text-decoration:none;font-weight:700;padding:9px 16px;border-radius:999px;font-size:14px}
+@media(max-width:640px){nav .cta{display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><img src="img/baby_happy.png" alt="">應援小獸</a>
+  <div class="links">
+    <a href="#demo">試玩</a><a href="#why">動機</a><a href="#flow">系統架構</a><a href="#df">Dialogflow 設計</a><a href="#grow">角色養成</a><a href="#culture">數位人文</a>
+  </div>
+  <a class="cta" href="https://line.me/R/ti/p/%40947dusep">加入 LINE 好友</a>
+</div></nav>
+
+<style>
+#top{background:var(--band)}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,7vw,84px);letter-spacing:2px;line-height:1}
+.hero .sub{font-size:clamp(19px,2.2vw,24px);font-weight:700;color:var(--title);margin:14px 0 16px}
+.hero .meta{color:var(--soft);font-size:14px;margin-top:18px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--title);color:var(--title)}
+.btn.main{background:var(--title);color:var(--bg)}
+.chicks{display:flex;align-items:flex-end;gap:6px;margin-top:22px}
+.chicks img:nth-child(1){width:64px}.chicks img:nth-child(2){width:84px}.chicks img:nth-child(3){width:108px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+</style>
+<header id="top" class="band">
+ <div class="wrap hero">
+  <div>
+    <span class="pill">互動科技期末專題・第 32 組</span>
+    <h1 style="margin-top:16px">應援小獸</h1>
+    <p class="sub">以 Dialogflow 打造 TXT 追星互動寵物</p>
+    <p class="lead">把聽歌、串流、投票、看團綜這些做完就結束的應援，變成一隻小雞的成長紀錄。直接在 LINE 用聊天的方式回報，不用另外下載 App。</p>
+    <div class="btns">
+      <a class="btn main" href="#demo">馬上試玩</a>
+      <a class="btn" href="https://youtu.be/ZE2Y2zGa1iQ">看操作影片</a>
+    </div>
+    <div class="chicks"><img src="img/baby_happy.png" alt="幼年期小雞"><img src="img/teen_happy.png" alt="成長期小雞"><img src="img/adult_happy.png" alt="成熟期小雞"></div>
+    <p class="meta">資科三B 李若瑀・LINE Bot × Dialogflow ES × Flask × Firestore</p>
+  </div>
+
+  <style>
+  #demo{scroll-margin-top:80px}
+  .sim{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}
+  .phone{background:#F6EFE8;border-radius:28px;border:1px solid var(--line);display:flex;flex-direction:column;height:560px;overflow:hidden;color:#51565B;box-shadow:0 18px 40px -24px rgba(40,60,80,.45)}
+  :root[data-theme=dark] .phone{background:#2d2a28;color:#e6e0da}
+  @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .phone{background:#2d2a28;color:#e6e0da}}
+  .ph-top{background:#E6DDD3;padding:12px 16px;font-weight:700;color:#5d5650;display:flex;justify-content:space-between;align-items:center}
+  :root[data-theme=dark] .ph-top{background:#3a3532;color:#e6e0da}
+  @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ph-top{background:#3a3532;color:#e6e0da}}
+  .ph-top small{font-weight:400;font-size:12px;opacity:.75}
+  .msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:9px}
+  .m{max-width:84%;padding:9px 13px;border-radius:18px;font-size:15px;line-height:1.5;white-space:pre-line;animation:pop .2s ease-out}
+  .m.u{align-self:flex-end;background:#EFC6B2;color:#4a403b}
+  .row{display:flex;gap:7px;align-items:flex-start}
+  .row img{width:32px;height:32px;border-radius:50%;background:#FFF4C7;object-fit:contain;padding:2px;flex:none}
+  .m.b{background:#fff;color:#51565B;border:1px solid #e8e2dc}
+  :root[data-theme=dark] .m.b{background:#403a37;color:#eee6df;border-color:#4d4642}
+  @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .m.b{background:#403a37;color:#eee6df;border-color:#4d4642}}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chips button{border:1px solid #d9cfc5;background:#fff;color:#5d5650;border-radius:999px;padding:6px 12px;font-size:14px;min-height:36px}
+  .quick{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;border-top:1px solid #e2d8ce;scrollbar-width:thin}
+  .quick button{flex:none;border:0;background:#EAD99F;color:#45586a;font-weight:700;border-radius:999px;padding:0 14px;min-height:40px;font-size:14px}
+  .inp{display:flex;gap:6px;padding:8px 10px 12px}
+  .inp input{flex:1;border:1px solid #d9cfc5;border-radius:999px;padding:0 14px;min-height:44px;font:16px "Noto Sans TC",sans-serif;background:#fff;color:#333}
+  .inp button{border:0;border-radius:999px;background:#536777;color:#fff;padding:0 16px;font-weight:700;min-height:44px}
+  @keyframes pop{from{transform:translateY(6px);opacity:0}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column}
+  .card h3{font-size:24px}
+  .card .st{color:var(--soft);font-size:14px}
+  .pet{background:light-dark(#FFF7E6,#33302a);border-radius:16px;display:grid;place-items:center;height:180px;margin:10px 0;position:relative}
+  .pet img{height:150px;transition:transform .3s}
+  .pet img.jump{animation:jump .5s}
+  @keyframes jump{40%{transform:translateY(-16px) scale(1.04)}}
+  .bar{margin:6px 0}
+  .bar div{display:flex;justify-content:space-between;font-size:14px}
+  .bar i{display:block;height:9px;border-radius:9px;background:var(--line);overflow:hidden}
+  .bar i b{display:block;height:100%;border-radius:9px;transition:width .4s}
+  .kv{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+  .ctl{margin-top:auto;padding-top:12px}
+  .ctl p{font-size:13px;color:var(--soft);margin:0 0 6px}
+  .ctl div{display:flex;flex-wrap:wrap;gap:6px}
+  .ctl button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:0 10px;min-height:38px;font-size:13px}
+  @media(max-width:560px){.sim{grid-template-columns:1fr}.phone{height:500px}}
+  </style>
+  <div id="demo">
+   <div class="sim">
+    <div class="phone">
+      <div class="ph-top">小獸應援日常 <small>網頁模擬版</small></div>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <div class="quick" id="quick"></div>
+      <form class="inp" id="form"><input id="say" placeholder="打字跟小雞聊天，例如：今天聽了SRR" autocomplete="off" aria-label="輸入訊息"><button>送出</button></form>
+    </div>
+    <div class="card">
+      <h3 id="pname">小雞</h3>
+      <div class="st" id="pstage">幼年期 Lv.1｜開心</div>
+      <div class="pet"><img id="pimg" src="img/baby_happy.png" alt="小雞"></div>
+      <div id="bars"></div>
+      <div class="kv"><span>今日經驗</span><span id="today">0 / 100</span></div>
+      <div class="kv" style="border:0;padding-top:2px;margin-top:2px"><span>收集歌曲</span><span id="songs">0 首</span></div>
+      <div class="ctl"><p>展示用快轉</p><div>
+        <button id="toLv5">跳到 Lv.5</button><button id="toLv10">跳到 Lv.10</button><button id="skip">放著不管一天</button><button id="reset">重新開始</button>
+      </div></div>
+    </div>
+   </div>
+   <p style="font-size:13px;color:var(--soft);margin:10px 4px 0">這是用網頁模擬的簡化版，規則照實際的 LINE Bot：簽到 +10、聽歌 +10、答對 +15、餵食 +5，每天最多 100 經驗。</p>
+  </div>
+ </div>
+</header>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:stretch}
+.ba div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.ba h3{font-size:19px;margin-bottom:8px}
+.ba ul{margin:0;padding-left:20px}
+.ba .arr{display:grid;place-items:center;font-size:30px;color:var(--title);background:none;border:0;padding:0}
+.ba .after{background:var(--acc);border-color:var(--acc);color:#45586a}
+.ba .after h3{color:#45586a}
+@media(max-width:560px){.ba{grid-template-columns:1fr}.ba .arr{transform:rotate(90deg)}}
+</style>
+<section id="why" class="band">
+ <div class="wrap two">
+  <div>
+    <h2>應援做完就結束，很難累積</h2>
+    <p class="lead">粉絲每天聽歌、串流、投票、看打歌和團綜，用行動支持喜歡的偶像。但這些應援分散在不同平台，做完就結束了，也缺少持續的回饋，久了容易失去動力。</p>
+    <p class="lead">所以我想做一個結合追星和寵物養成的 LINE Bot，用平常聊天的方式回報今天的應援，並轉化成小雞的成長，讓追星的日常變成一段看得見、有陪伴的成長紀錄。</p>
+  </div>
+  <div class="ba">
+    <div><h3>原本</h3><ul><li>應援散在各個平台</li><li>做完沒有紀錄</li><li>沒有回饋，容易累</li></ul></div>
+    <div class="arr" aria-hidden="true">→</div>
+    <div class="after"><h3>用應援小獸</h3><ul><li>聊天就能回報</li><li>變成小雞的經驗值</li><li>每天看得到成長</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#flow{background:var(--band)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px;position:relative}
+.step{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 12px;text-align:center;transition:border-color .2s,transform .2s;color:var(--ink)}
+.step .ic{width:62px;height:62px;border-radius:50%;background:var(--acc);display:grid;place-items:center;margin:0 auto 10px}
+.step .ic svg{width:32px;height:32px;stroke:#45586a;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.step b{display:block;color:var(--title);font-size:17px}
+.step span{font-size:13px;color:var(--soft)}
+.step.on{border-color:var(--title);transform:translateY(-4px)}
+.fdetail{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.fdetail .n{width:44px;height:44px;border-radius:50%;background:var(--title);color:var(--bg);display:grid;place-items:center;font-weight:900;font-size:20px}
+.fdetail code{background:var(--band);padding:1px 6px;border-radius:6px;font-size:14px}
+.play{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.play button{min-height:44px;border-radius:999px;border:0;background:var(--title);color:var(--bg);font-weight:700;padding:0 18px}
+.play span{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps .step:last-child{grid-column:span 2}}
+</style>
+<section id="flow" class="band">
+ <div class="wrap">
+  <h2>一句話從 LINE 到小雞的五個步驟</h2>
+  <p class="lead">點每一格看它負責什麼，或按播放，看「今天聽了SRR」這句話怎麼被處理。</p>
+  <div class="steps" id="steps"></div>
+  <div class="fdetail" id="fdetail"></div>
+  <div class="play"><button id="playflow">播放流程</button><span>範例訊息：今天聽了SRR</span></div>
+ </div>
+</section>
+
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 16px}
+.tabs button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 16px;min-height:44px;font-weight:700}
+.tabs button[aria-selected=true]{background:var(--title);border-color:var(--title);color:var(--bg)}
+.dfbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,32px)}
+.dfbox h3{font-size:26px;margin-bottom:8px}
+.dfbox .why{border-top:1px solid var(--line);padding-top:12px;margin-top:12px;font-size:15px}
+.mini{background:#F6EFE8;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:8px;color:#51565B}
+:root[data-theme=dark] .mini{background:#2d2a28}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mini{background:#2d2a28}}
+.mini .m{animation:none}
+.note{align-self:center;font-size:12px;background:var(--acc);color:#45586a;border-radius:999px;padding:2px 10px;font-weight:700}
+.syn{margin-top:12px}
+.syn label{font-size:14px;font-weight:700;color:var(--title)}
+.syn input{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:12px;min-height:46px;padding:0 14px;font:16px "Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink)}
+.syn output{display:block;margin-top:8px;font-weight:700;color:var(--title);min-height:26px}
+@media(max-width:760px){.dfbox{grid-template-columns:1fr}}
+</style>
+<section id="df" class="band">
+ <div class="wrap">
+  <h2>Dialogflow 讓小雞聽得懂人話</h2>
+  <p class="lead">47 個 Intent、10 個 Entity、約 700 句中文訓練句。下面每個功能都附一段實際對話。</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="dfbox" id="dfbox"></div>
+ </div>
+</section>
+
+<style>
+#grow{background:var(--band)}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.stg{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;text-align:center}
+.stg .pic{height:170px;display:grid;place-items:end center}
+.stg img{max-height:100%}
+.stg:nth-child(1) img{height:100px}.stg:nth-child(2) img{height:134px}.stg:nth-child(3) img{height:170px}
+.stg b{display:block;color:var(--title);font-size:19px;margin-top:10px}
+.mood{display:flex;gap:8px;margin-top:16px;align-items:center;flex-wrap:wrap}
+.mood button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-height:44px;padding:0 16px;font-weight:700}
+.mood button[aria-pressed=true]{border-color:var(--title);background:var(--title);color:var(--bg)}
+.rules{margin-top:26px;display:grid;gap:10px}
+.rule{display:grid;grid-template-columns:7em minmax(0,1fr) 3.5em;gap:12px;align-items:center;font-size:15px}
+.rule i{height:22px;border-radius:8px;background:var(--acc);display:block}
+.rule em{font-style:normal;font-weight:900;color:var(--title);text-align:right}
+</style>
+<section id="grow" class="band">
+ <div class="wrap">
+  <div class="two" style="align-items:end">
+   <div><h2>越常應援，小雞長得越大</h2><p class="lead">原創角色是背著小包包的小雞。等級到 Lv.5 進入成長期、Lv.10 進入成熟期，每個階段都有開心和難過兩種表情，狀態卡會跟著換圖。</p></div>
+   <div class="mood"><span style="font-size:14px;color:var(--soft)">切換表情</span><button id="mHappy" aria-pressed="true">開心</button><button id="mSad" aria-pressed="false">難過</button></div>
+  </div>
+  <div class="stages">
+   <div class="stg"><div class="pic"><img data-s="baby" src="img/baby_happy.png" alt="幼年期小雞"></div><b>幼年期 Lv.1</b></div>
+   <div class="stg"><div class="pic"><img data-s="teen" src="img/teen_happy.png" alt="成長期小雞"></div><b>成長期 Lv.5</b></div>
+   <div class="stg"><div class="pic"><img data-s="adult" src="img/adult_happy.png" alt="成熟期小雞"></div><b>成熟期 Lv.10</b></div>
+  </div>
+  <div class="rules" id="rules"></div>
+  <p style="font-size:14px;color:var(--soft);margin-top:14px">每天最多 100 經驗；升級需要 50 × 等級 的經驗。太久沒照顧，飽足度和心情會下降，心情低於 30 小雞就會難過。</p>
+ </div>
+</section>
+
+<style>
+.cards3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.blk h3{font-size:22px;margin-bottom:10px}
+.blk ul{margin:0;padding-left:20px}
+.blk li{margin-bottom:6px}
+.wordmap{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.wordmap span{background:var(--band);border-radius:999px;padding:4px 12px;font-size:14px}
+.wordmap span b{color:var(--title)}
+@media(max-width:760px){.cards3{grid-template-columns:1fr}}
+</style>
+<section id="culture" class="band">
+ <div class="wrap">
+  <h2>用技術聽懂粉絲文化</h2>
+  <div class="cards3">
+   <div class="blk">
+    <h3>數位人文內涵</h3>
+    <p>粉絲社群在長期交流中，形成了歌名簡稱、成員綽號和各種應援用語。這些說法承載著社群的共同文化，但一般對話系統只認標準名稱，很難理解。</p>
+    <p>本專題把常見的粉絲用語整理成 Dialogflow 的 Entity，建立標準值和同義詞，讓不同的說法都能對到同一個資訊，讓使用者用最自然的語言互動。</p>
+    <div class="wordmap"><span>SRR → <b>Sugar Rush Ride</b></span><span>01愛 → <b>0X1=LOVESONG</b></span><span>隊長 → <b>秀彬</b></span><span>老么 → <b>休寧凱</b></span></div>
+   </div>
+   <div class="blk">
+    <h3>學研創新與應用性</h3>
+    <p><span class="pill">創新</span></p>
+    <ul><li><b>聽得懂粉絲用語：</b>歌名簡稱、成員綽號、團綜名稱都認得</li><li><b>應援結合養成：</b>把聽歌、打卡、測驗變成小雞的成長，讓追星日常有回饋</li></ul>
+    <p style="margin-top:12px"><span class="pill">應用性</span></p>
+    <ul><li><b>門檻低：</b>直接在 LINE 使用，不用另外下載 App</li><li><b>容易延伸：</b>歌曲、題目、成員資料放在 CSV 和 Entity，換成其他團體的資料就能套用</li></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#end{background:var(--title);color:var(--bg)}
+#end h2{color:var(--bg)}
+#end .two p{font-size:16px}
+#end a.btn{border-color:var(--bg);color:var(--bg)}
+#end a.btn.main{background:var(--acc);border-color:var(--acc);color:#45586a}
+footer{padding:18px max(5vw,16px);font-size:13px;color:var(--soft);text-align:center}
+.endimg{display:flex;justify-content:center;align-items:flex-end;gap:10px}
+.endimg img{width:140px}
+</style>
+<section id="end" class="band">
+ <div class="wrap two">
+  <div>
+    <h2>結論與心得</h2>
+    <p>原本只是想做出一隻能陪粉絲追星的小獸。實際做了才發現，Dialogflow 不只是建立 Intent 和訓練句，還要考慮資訊不足時怎麼追問、前後句怎麼接，以及聽不懂時怎麼回應。反覆測試、補訓練句、整理粉絲用語之後，原本的構想慢慢變成能實際操作的系統，是這次最有成就感的地方。</p>
+    <p>未來希望加入更多測驗題目、成員生日提醒和小雞造型。</p>
+    <div class="btns"><a class="btn main" href="https://line.me/R/ti/p/%40947dusep">加入 LINE 官方帳號</a><a class="btn" href="https://youtu.be/ZE2Y2zGa1iQ">看 LINE 操作影片</a></div>
+  </div>
+  <div class="endimg"><img src="img/hearts.png" alt="比愛心的小雞"></div>
+ </div>
+</section>
+<footer>本作品為非官方粉絲作品，小雞角色由本組設計，圖片使用 Moonland AI 生成。互動科技期末專題・第 32 組・資科三B 李若瑀</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+/* ---------- simulator ---------- */
+const SONGS=[['Sugar Rush Ride',['sugar rush ride','srr']],['0X1=LOVESONG',['0x1=lovesong','01愛','lovesong','零一愛']],['CROWN',['crown']],['Deja Vu',['deja vu','dejavu']],['Good Boy Gone Bad',['good boy gone bad','gbgb']],['Blue Hour',['blue hour']],['LO$ER=LO♡ER',['loser=lover','loser lover','lo$er=lo♡er']]];
+const QUIZ=[['TXT 的正式出道日期是哪一天？',['2018 年 3 月 4 日','2019 年 3 月 4 日','2019 年 5 月 4 日'],1,'TXT 在 2019 年 3 月 4 日出道！'],
+['哪位成員的生日是 12 月 5 日？',['SOOBIN','TAEHYUN','HUENINGKAI'],0,'12 月 5 日是秀彬的生日！'],
+['TXT 的第一張迷你專輯叫什麼？',['The Dream Chapter: STAR','The Dream Chapter: MAGIC','The Dream Chapter: ETERNITY'],0,'第一張迷你專輯是 The Dream Chapter: STAR！']];
+const AV='img/baby_happy.png';
+let S;
+const fresh=()=>({lv:1,exp:0,hunger:70,mood:72,today:0,checked:false,songs:[],ctx:null,fb:0,q:0,log:[]});
+const stage=()=>S.lv>=10?['adult','成熟期']:S.lv>=5?['teen','成長期']:['baby','幼年期'];
+const moodTxt=()=>S.mood>=70?'開心':S.mood>=30?'普通':'沮喪';
+function render(){
+  const [k,n]=stage();
+  $('pimg').src=`img/${k}_${S.mood<30?'sad':'happy'}.png`;
+  $('pstage').textContent=`${n} Lv.${S.lv}｜${moodTxt()}`;
+  const need=50*S.lv;
+  $('bars').innerHTML=[['飽足度',S.hunger,100,'#F2A93B'],['心情',S.mood,100,'#E58FA6'],['經驗值',S.exp,need,'#6F9BD1']].map(([a,v,m,c])=>`<div class="bar"><div><span>${a}</span><span>${v} / ${m}</span></div><i><b style="width:${Math.min(100,v/m*100)}%;background:${c}"></b></i></div>`).join('');
+  $('today').textContent=`${S.today} / 100`;$('songs').textContent=`${S.songs.length} 首`;
+  const box=$('msgs');box.innerHTML=S.log.map(([w,t,ch])=>w==='u'?`<div class="m u">${esc(t)}</div>`:`<div class="row"><img src="${AV}" alt=""><div><div class="m b">${esc(t)}</div>${ch?`<div class="chips">${ch.map(c=>`<button data-say="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:''}</div></div>`).join('');
+  box.scrollTop=box.scrollHeight;
+  $('quick').innerHTML=(S.ctx==='quiz'?['A','B','C']:['簽到','聽歌回報','測驗','餵食','好無聊','我好難過']).map(c=>`<button data-say="${c}">${c}</button>`).join('');
+  try{localStorage.setItem('yxs-sim',JSON.stringify(S))}catch(e){}
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bot=(t,ch)=>S.log.push(['b',t,ch]);
+function jump(){const i=$('pimg');i.classList.remove('jump');void i.offsetWidth;i.classList.add('jump')}
+function addExp(n,label){
+  if(S.today>=100){bot('今天的經驗已經滿了，明天再來～');return}
+  const g=Math.min(n,100-S.today);S.today+=g;S.exp+=g;let t=`${label}經驗值 +${g}`;
+  while(S.exp>=50*S.lv){S.exp-=50*S.lv;S.lv++;t+=`\n升級了！現在是 Lv.${S.lv}`;if(S.lv===5||S.lv===10)t+=`\n小雞進入${stage()[1]}了！`}
+  bot(t);jump();
+}
+const findSong=t=>{const l=t.toLowerCase();return SONGS.filter(([n,syn])=>syn.some(s=>l.includes(s))).map(x=>x[0])};
+function songs(list){
+  for(const s of list){
+    if(S.songs.length>=5&&!S.songs.includes(s)){bot('今天已經回報 5 首了，明天再繼續～');break}
+    if(S.songs.includes(s)){bot(`《${s}》今天已經記錄過囉`);continue}
+    S.songs.push(s);S.mood=Math.min(100,S.mood+10);addExp(10,`《${s}》好好聽～ 心情 +10、`);
+  }
+}
+function quiz(){S.ctx='quiz';const [q,o]=QUIZ[S.q%QUIZ.length];bot(`Q：${q}\n\nA. ${o[0]}\nB. ${o[1]}\nC. ${o[2]}\n\n（按按鈕或直接打 A／B／C）`)}
+function handle(raw){
+  const t=raw.trim();if(!t)return;S.log.push(['u',t]);
+  const l=t.toLowerCase();
+  if(S.ctx==='quiz'&&/^[abc]$/i.test(t)){const [,,a,ok]=QUIZ[S.q%QUIZ.length];S.ctx=null;S.q++;S.fb=0;
+    if('abc'.indexOf(l)===a)addExp(15,`答對了！${ok}\n`);else bot(`差一點！正確答案是 ${'ABC'[a]}。${ok}`);return done()}
+  if(S.ctx==='song'){const f=findSong(t);S.ctx=null;if(f.length){songs(f);S.fb=0;return done()}if(t==='取消'){bot('好，那下次再告訴我～');return done()}}
+  if(S.ctx==='bored'){S.ctx=null;if(/^(好|好啊|好呀|要|ok)/i.test(t)){bot('好ㄟ！打「測驗」就可以開始挑戰了 !!!');return done()}if(/不要|不用|算了/.test(t)){bot('好吧～那去聽一首 TXT 的歌也不錯');return done()}}
+  if(S.ctx==='sad'){S.ctx=null;bot('辛苦了…去聽一首 TXT 的歌放鬆一下吧');S.mood=Math.min(100,S.mood+5);return done()}
+  const f=findSong(t);
+  if(f.length){songs(f)}
+  else if(/簽到/.test(t)){if(S.checked)bot('今天已經簽到過了，明天再來～');else{S.checked=true;addExp(10,'簽到成功！連續 1 天\n')}}
+  else if(/聽歌|聽了|有聽/.test(t)){S.ctx='song';bot('今天聽了哪首歌呢？直接打歌名告訴我～（打「取消」可以結束）')}
+  else if(/測驗|考我|題目/.test(t)){quiz()}
+  else if(/餵|吃|肚子餓/.test(t)){if(S.hunger>=95)bot('好飽喔，吃不下了～');else{S.hunger=Math.min(100,S.hunger+25);addExp(5,'謝謝餵食！飽足度 +25\n')}}
+  else if(/無聊/.test(t)){S.ctx='bored';bot('要不要來玩 TXT 測驗？')}
+  else if(/難過|傷心|不開心|累/.test(t)){S.ctx='sad';bot('怎麼了嗎？')}
+  else if(/狀態/.test(t)){bot(`小雞現在是${stage()[1]} Lv.${S.lv}，心情${moodTxt()}，狀態卡在旁邊喔`)}
+  else if(/嗨|你好|哈囉|可愛|喜歡/.test(t)){S.mood=Math.min(100,S.mood+5);bot('嘿嘿～看到你好開心！心情 +5');jump()}
+  else{S.fb++;if(S.fb>=2){S.fb=0;bot('還是聽不懂…可以換其他話題嗎',['簽到','聽歌回報','測驗','餵食'])}else bot('（歪頭）你是說什麼呀？');return done()}
+  S.fb=0;done();
+}
+function done(){render()}
+$('form').addEventListener('submit',e=>{e.preventDefault();handle($('say').value);$('say').value=''});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b&&b.closest('.phone'))handle(b.dataset.say)});
+$('toLv5').onclick=()=>{S.lv=5;S.exp=0;S.mood=Math.max(S.mood,70);bot('（快轉）小雞進入成長期了！');jump();render()};
+$('toLv10').onclick=()=>{S.lv=10;S.exp=0;S.mood=Math.max(S.mood,70);bot('（快轉）小雞進入成熟期了！');jump();render()};
+$('skip').onclick=()=>{S.hunger=Math.max(0,S.hunger-48);S.mood=Math.max(0,Math.min(S.mood-50,25));S.today=0;S.checked=false;S.songs=[];S.ctx=null;bot('（過了一天）好久沒看到你了…肚子好餓');render()};
+$('reset').onclick=()=>{S=fresh();bot('嗨！我是你的應援小獸～\n今天也一起應援 TXT 吧！');render()};
+try{S=JSON.parse(localStorage.getItem('yxs-sim'))}catch(e){}
+if(!S||!S.log){S=fresh();bot('嗨！我是你的應援小獸～\n今天也一起應援 TXT 吧！\n試試看按下面的按鈕，或打「今天聽了SRR」');}
+render();
+
+/* ---------- flow ---------- */
+const IC={chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/>',code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',df:'<path d="M4 5h16v11h-9l-5 4v-4H4z"/><path d="M9 10.5l2 2 4-4"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',db:'<ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/>'};
+const FL=[['chat','LINE','使用者傳訊息','使用者在 LINE 傳出「今天聽了SRR」。LINE 透過 webhook 把訊息送到我的伺服器。'],
+['code','Flask／Python','接收訊息','Flask 收到訊息後，呼叫 Dialogflow 的 <code>detectIntent</code> API，語言設 zh-TW，每位使用者用 LINE ID 當 session，所以對話前後文不會混在一起。'],
+['df','Dialogflow','判斷 Intent','Dialogflow 判斷這句是 <code>report_song</code>，並用 @song Entity 把「SRR」對到標準值 Sugar Rush Ride。'],
+['gear','Python 功能處理','更新數值','Python 拿到 Intent 和參數後檢查規則：同一首歌一天只算一次、一天最多 5 首、每日經驗上限 100，再加心情和經驗。'],
+['db','Firestore','儲存資料','把小雞的等級、經驗、心情、今天聽過的歌寫進 Firestore，最後回覆訊息和狀態卡給使用者。']];
+let cur=0,timer;
+function drawFlow(){
+  $('steps').innerHTML=FL.map(([i,n,s],k)=>`<button class="step${k===cur?' on':''}" data-k="${k}" aria-pressed="${k===cur}"><div class="ic"><svg viewBox="0 0 24 24">${IC[i]}</svg></div><b>${n}</b><span>${s}</span></button>`).join('');
+  $('fdetail').innerHTML=`<div class="n">${cur+1}</div><p style="margin:0">${FL[cur][3]}</p>`;
+}
+$('steps').addEventListener('click',e=>{const b=e.target.closest('.step');if(!b)return;clearInterval(timer);cur=+b.dataset.k;drawFlow()});
+$('playflow').onclick=()=>{clearInterval(timer);cur=0;drawFlow();timer=setInterval(()=>{if(cur>=FL.length-1){clearInterval(timer);return}cur++;drawFlow()},1800)};
+drawFlow();
+
+/* ---------- dialogflow tabs ---------- */
+const DF=[
+['REQUIRED','REQUIRED 參數：資訊不夠會追問','聽歌回報的歌名參數設成必填。使用者只說「我今天有聽歌」，沒有講歌名，Dialogflow 就會用 prompt 追問，等拿到歌名才算完成。',[['u','我今天有聽歌'],['b','今天聽了哪首歌呢？'],['n','REQUIRED 追問'],['u','SRR'],['b','《Sugar Rush Ride》好好聽～ 經驗值 +10']],'測試時發現「已經抓到成員卻還反問」，原因是沒有參數的回覆會被隨機抽到，後來刪掉這種反問句，改用 REQUIRED 的 prompt。'],
+['Entity','Entity 同義詞：粉絲說法都認得','歌名、成員、專輯、團綜都整理成 Entity，標準值下面放粉絲常用的簡稱和綽號，再開 fuzzy matching，英文打錯一點也對得上。',[['u','隊長生日是什麼時候'],['b','秀彬的生日是 12 月 5 日～'],['n','隊長 → 秀彬'],['u','今天聽了01愛'],['b','《0X1=LOVESONG》好好聽～']],'成員資料的答案直接寫在 Entity 的參考值裡，回覆放 $member 就能回答，不接程式也能用。','syn'],
+['Context','Context：讓前後句接起來','安慰對話、測驗作答、改名都會開一個 context（lifespan 2），下一句只有在這個 context 裡才會被對應的 Intent 接住，接完就設成 0 關掉。',[['u','我好難過'],['b','怎麼了嗎？'],['n','開啟 comfort'],['u','因為報告做不完'],['b','辛苦了…去聽一首TXT的歌放鬆一下吧']],'測驗也是一樣：出題後才收 A／B／C，平常打 A 不會被當成作答。'],
+['Follow-up','Follow-up：小雞問完接住回答','小雞提問後，用 follow-up intent 接住「好」或「不要」，也可以用 @sys.any、@song 接自由回答。',[['u','好無聊'],['b','要不要來玩 TXT 測驗？'],['n','follow-up：yes'],['u','好'],['b','好ㄟ！打「測驗」就可以開始挑戰了！']],'一開始 lifespan 是 2，結果「我好喜歡TXT」被當成上一題的回答，後來把父 intent 的 lifespan 改成 1，只接下一句。'],
+['Fallback','兩段式 Fallback：聽不懂時引導','第一次聽不懂先歪頭問，同時開 fallback_1；連續第二次聽不懂，就改成跳出功能按鈕，讓使用者直接選。',[['u','asdf'],['b','（歪頭）你是說什麼呀？'],['u','123'],['b','還是聽不懂…可以換其他話題嗎'],['n','跳出：說明・簽到・餵牠・狀態・測驗']],'亂打的字原本會被分到其他 intent，後來把「123、ㄅㄆㄇ、XD」加進 fallback 當反例。'],
+['Knowledge','Knowledge：知識庫測試','開啟 beta 功能、新增英文語言，用英文 TXT FAQ 網頁建立 FAQ 類型的知識庫「KPOP OFFICIAL」，回覆 $Knowledge.Answer[1]。',[['u','When did TXT debut?'],['b','TXT debuted on March 4, 2019.'],['n','英文知識庫回答']],'Knowledge 目前不支援中文，所以中文問答還是靠自訂的 Intent，這部分當作延伸測試。']];
+let tab=0;
+const SYN={'srr':'Sugar Rush Ride','sugar rush ride':'Sugar Rush Ride','01愛':'0X1=LOVESONG','lovesong':'0X1=LOVESONG','crown':'CROWN','隊長':'秀彬（SOOBIN）','秀彬':'秀彬（SOOBIN）','soobin':'秀彬（SOOBIN）','大哥':'然竣（YEONJUN）','最大':'然竣（YEONJUN）','然竣':'然竣（YEONJUN）','老么':'休寧凱（HUENINGKAI）','休寧凱':'休寧凱（HUENINGKAI）','迷你三輯':'minisode1 : Blue Hour','blue hour':'minisode1 : Blue Hour'};
+function drawDF(){
+  $('tabs').innerHTML=DF.map((d,k)=>`<button role="tab" aria-selected="${k===tab}" data-k="${k}">${d[0]}</button>`).join('');
+  const [,h,p,conv,why,x]=DF[tab];
+  $('dfbox').innerHTML=`<div><h3>${h}</h3><p>${p}</p><p class="why">${why}</p>${x?`<div class="syn"><label for="syn">試試看：打一個粉絲說法</label><input id="syn" placeholder="例如 SRR、隊長、老么、迷你三輯"><output id="synout">→ 等你輸入</output></div>`:''}</div>
+  <div class="mini">${conv.map(([w,t])=>w==='n'?`<span class="note">${t}</span>`:w==='u'?`<div class="m u">${t}</div>`:`<div class="row"><img src="${AV}" alt=""><div class="m b">${t}</div></div>`).join('')}</div>`;
+  if(x)$('syn').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase();$('synout').textContent=v?(SYN[v]?`→ ${SYN[v]}`:'→ 這個說法還沒收進 Entity'):'→ 等你輸入'});
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=+b.dataset.k;drawDF()});
+$('tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;tab=(tab+(e.key==='ArrowRight'?1:DF.length-1))%DF.length;drawDF();$('tabs').children[tab].focus()});
+drawDF();
+
+/* ---------- growth ---------- */
+const setMood=m=>{document.querySelectorAll('.stg img').forEach(i=>i.src=`img/${i.dataset.s}_${m}.png`);$('mHappy').setAttribute('aria-pressed',m==='happy');$('mSad').setAttribute('aria-pressed',m==='sad')};
+$('mHappy').onclick=()=>setMood('happy');$('mSad').onclick=()=>setMood('sad');
+$('rules').innerHTML=[['測驗答對',15],['簽到',10],['聽歌回報',10],['應援打卡',8],['餵食',5]].map(([n,v])=>`<div class="rule"><span>${n}</span><i style="width:${v/15*100}%"></i><em>+${v}</em></div>`).join('');
+}
+</script>
+</body>
+</html>
